@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mリーグ麻雀</title>
+  <link rel="stylesheet" href="styles.css?v=20260424al">
+</head>
+<body>
+  <main class="app">
+    <div id="debugTileProbe" style="position:fixed;right:12px;top:12px;z-index:9999;background:rgba(0,0,0,.72);padding:8px;border:1px solid rgba(255,255,255,.25);border-radius:8px;">
+      <img src="tiles_ver2/m1.png?v=20260424al" alt="probe" style="display:block;width:40px;height:56px;object-fit:contain;">
+    </div>
+    <section class="table" aria-label="麻雀卓">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">M.LEAGUE RULE</p>
+          <h1>Mリーグ麻雀</h1>
+        </div>
+        <div class="round">
+          <span id="roundLabel">東1局</span>
+          <span id="honbaLabel">0本場</span>
+          <span id="riichiBankLabel">供託 0</span>
+        </div>
+      </div>
+
+      <div class="scoreboard" id="scoreboard"></div>
+
+      <div class="center-panel">
+        <div class="table-tools">
+          <div class="wall-info">
+            <span>山 <strong id="wallCount">70</strong></span>
+            <span>ドラ <span class="mini-tiles" id="doraIndicators"></span></span>
+          </div>
+          <div class="log" id="log" aria-live="polite"></div>
+        </div>
+        <div class="discard-board" id="discardBoard" aria-label="全員の捨牌"></div>
+      </div>
+
+      <section class="player-area">
+        <div class="actionbar">
+          <button id="drawButton" type="button">見送る</button>
+          <button id="riichiButton" type="button">リーチ</button>
+          <button id="tsumoButton" type="button">ツモ和了</button>
+          <button id="ronButton" type="button">ロン</button>
+          <button data-call-action="ポン" type="button">ポン</button>
+          <button data-call-action="チー" type="button">チー</button>
+          <button id="newGameButton" type="button">新しい半荘</button>
+        </div>
+        <div class="player-meta">
+          <span id="turnLabel">あなたの手番</span>
+          <span id="statusLabel">打牌してください</span>
+          <span class="wait-label" id="waitLabel" hidden></span>
+        </div>
+        <div class="player-rack">
+          <div class="hand" id="playerHand" aria-label="あなたの手牌"></div>
+          <div class="open-melds player-melds" id="playerMelds" aria-label="あなたの副露"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js?v=20260424al"></script>
+</body>
+</html>
